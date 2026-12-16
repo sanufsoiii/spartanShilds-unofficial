@@ -1,18 +1,17 @@
 modLoader="javafml"
 loaderVersion="[48,)"
-license="Apache License v2.0"
-issueTrackerURL="https://github.com/ObliviousSpartan/SpartanShields/issues"
+license = "Apache-2.0"
+issueTrackerURL = "https://github.com/sanufsoiii/spartanShilds-unofficial/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
-displayName="${mod_name}"
-displayURL="https://minecraft.curseforge.com/projects/spartan-shields"
+displayName = "Spartan Shields (Unofficial Port)"
+displayURL = "https://github.com/sanufsoiii/spartanShilds-unofficial"
 logoFile="logo.png"
-authors="ObliviousSpartan"
-description='''
-Spartan Shields adds a variety of new shields to Minecraft. Architectury API port (Forge target).
-'''
+authors = "sanufsoiii"
+credits = "Original mod by ObliviousSpartan"
+description = '''Unofficial Architectury port of Spartan Shields by ObliviousSpartan (Forge target). Adds a variety of new shields to Minecraft. Not affiliated with or endorsed by the original author.'''
 
 [[mixins]]
 config="spartanshields.mixins.json"
