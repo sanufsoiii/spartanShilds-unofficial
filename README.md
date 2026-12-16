@@ -40,4 +40,4 @@ This is an **unofficial** port. Please do not report its bugs to ObliviousSparta
 
 - Spartan Shields was created by **ObliviousSpartan**. All original concepts and designs belong to them.
 - This port is not affiliated with or endorsed by the original author.
-- Licensed under the **Apache License 2.0**, like the original (see `LICENSE`). Sources have been modified from the original to support more loaders and Minecraft versions.
+- Licensed under the **Apache License 2.0**, like the original (see `LICENSE` and `NOTICE`). Sources have been modified from the original to support more loaders and Minecraft versions.
