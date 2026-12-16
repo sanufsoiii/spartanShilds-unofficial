@@ -1,0 +1,26 @@
+Spartan Shields (Unofficial Port)
+=================================
+
+Original Work:
+  Spartan Shields
+  Copyright (c) ObliviousSpartan
+  Upstream repository: https://github.com/ObliviousSpartan/SpartanShields
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Unofficial Port and Modifications (Apache License 2.0, Section 4):
+  Ported and modified by sanufsoiii (2026)
+  Repository: https://github.com/sanufsoiii/spartanShilds-unofficial
+  Issue Tracker: https://github.com/sanufsoiii/spartanShilds-unofficial/issues
+
+  Summary of modifications from upstream ObliviousSpartan/SpartanShields:
+  - Restructured into an Architectury API multi-loader project supporting
+    Fabric, Forge, and NeoForge across Minecraft 1.20 through 1.21.11.
+  - Replaced Forge-specific registration, networking, rendering, events,
+    configuration, and item/recipe hooks with cross-loader Architectury and
+    loader-specific implementations.
+  - Updated codebase, data files, and resource definitions for Minecraft
+    1.20.x and 1.21.x API changes.
+
+  Original code and assets (textures, models, lang files) originate from
+  ObliviousSpartan/SpartanShields under the Apache License, Version 2.0.
+  This unofficial port is not affiliated with or endorsed by ObliviousSpartan.
