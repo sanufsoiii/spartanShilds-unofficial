@@ -60,11 +60,18 @@ subprojects {
     }
 }
 
-// Ship the Apache 2.0 license inside every jar (common resources are shaded into the loader jars).
+// Ship the Apache 2.0 LICENSE and NOTICE inside every jar (binary and sources).
 project(":common") {
     processResources {
-        from(rootProject.file("LICENSE")) {
-            rename { "LICENSE_spartanshields" }
-        }
+        from(rootProject.file("LICENSE"))
+        from(rootProject.file("NOTICE"))
+    }
+}
+
+subprojects {
+    tasks.withType(Jar).configureEach {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        from(rootProject.file("LICENSE"))
+        from(rootProject.file("NOTICE"))
     }
 }
