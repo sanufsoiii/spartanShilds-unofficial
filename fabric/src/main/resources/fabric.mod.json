@@ -2,15 +2,18 @@
   "schemaVersion": 1,
   "id": "spartanshields",
   "version": "${version}",
-  "name": "Spartan Shields",
-  "description": "Spartan Shields adds a variety of new shields to Minecraft. Architectury API port (Fabric target).",
+  "name": "Spartan Shields (Unofficial Port)",
+  "description": "Unofficial Architectury port of Spartan Shields by ObliviousSpartan (Fabric target). Adds a variety of new shields to Minecraft. Not affiliated with or endorsed by the original author.",
   "authors": [
-    "ObliviousSpartan"
+    "sanufsoiii"
+  ],
+  "contributors": [
+    "ObliviousSpartan (original mod)"
   ],
   "contact": {
-    "homepage": "https://minecraft.curseforge.com/projects/spartan-shields",
-    "sources": "https://github.com/ObliviousSpartan/SpartanShields",
-    "issues": "https://github.com/ObliviousSpartan/SpartanShields/issues"
+    "homepage": "https://github.com/sanufsoiii/spartanShilds-unofficial",
+    "sources": "https://github.com/sanufsoiii/spartanShilds-unofficial",
+    "issues": "https://github.com/sanufsoiii/spartanShilds-unofficial/issues"
   },
   "license": "Apache-2.0",
   "environment": "*",
