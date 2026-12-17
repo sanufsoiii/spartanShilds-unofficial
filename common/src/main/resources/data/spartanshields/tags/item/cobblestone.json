@@ -9,10 +9,6 @@
       "id": "#c:cobblestone",
       "required": false
     },
-    {
-      "id": "#c:ingots/cobblestone",
-      "required": false
-    },
     "minecraft:cobblestone",
     {
       "id": "#c:cobblestones",

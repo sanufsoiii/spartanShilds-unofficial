@@ -40,7 +40,7 @@ public class ModCreativeTabs {
    }
 
    private static List<ItemStack> shields() {
-      List<RegistrySupplier<? extends ShieldBaseItem>> basic = List.of(
+      List<RegistrySupplier<? extends ShieldBaseItem>> headBasic = List.of(
             ModItems.WOODEN_BASIC_SHIELD, ModItems.WOODEN_TOWER_SHIELD,
             ModItems.STONE_BASIC_SHIELD, ModItems.STONE_TOWER_SHIELD,
             ModItems.COPPER_BASIC_SHIELD, ModItems.COPPER_TOWER_SHIELD,
@@ -66,10 +66,7 @@ public class ModCreativeTabs {
             ModItems.OSMIUM_BASIC_SHIELD,
             ModItems.LAPIS_BASIC_SHIELD,
             ModItems.REFINED_GLOWSTONE_BASIC_SHIELD,
-            ModItems.REFINED_OBSIDIAN_BASIC_SHIELD,
-            ModItems.SIGNALUM_BASIC_SHIELD, ModItems.SIGNALUM_TOWER_SHIELD,
-            ModItems.LUMIUM_BASIC_SHIELD, ModItems.LUMIUM_TOWER_SHIELD,
-            ModItems.ENDERIUM_BASIC_SHIELD, ModItems.ENDERIUM_TOWER_SHIELD);
+            ModItems.REFINED_OBSIDIAN_BASIC_SHIELD);
 
       List<RegistrySupplier<FEPoweredShieldItem>> powered = List.of(
             ModItems.BASIC_MEKANISTS_BASIC_SHIELD, ModItems.BASIC_MEKANISTS_TOWER_SHIELD,
@@ -78,8 +75,13 @@ public class ModCreativeTabs {
             ModItems.ULTIMATE_MEKANISTS_BASIC_SHIELD, ModItems.ULTIMATE_MEKANISTS_TOWER_SHIELD,
             ModItems.DARK_STEEL_RIOT_BASIC_SHIELD, ModItems.DARK_STEEL_RIOT_TOWER_SHIELD);
 
+      List<RegistrySupplier<? extends ShieldBaseItem>> tailBasic = List.of(
+            ModItems.SIGNALUM_BASIC_SHIELD, ModItems.SIGNALUM_TOWER_SHIELD,
+            ModItems.LUMIUM_BASIC_SHIELD, ModItems.LUMIUM_TOWER_SHIELD,
+            ModItems.ENDERIUM_BASIC_SHIELD, ModItems.ENDERIUM_TOWER_SHIELD);
+
       List<ItemStack> stacks = new ArrayList<>();
-      for (Supplier<? extends ShieldBaseItem> supplier : basic) {
+      for (Supplier<? extends ShieldBaseItem> supplier : headBasic) {
          stacks.add(new ItemStack(supplier.get()));
       }
 
@@ -90,6 +92,10 @@ public class ModCreativeTabs {
          int cap = item.getFECapacity(charged);
          net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, charged, tag -> tag.putInt(FEPoweredShieldItem.NBT_ENERGY, cap));
          stacks.add(charged);
+      }
+
+      for (Supplier<? extends ShieldBaseItem> supplier : tailBasic) {
+         stacks.add(new ItemStack(supplier.get()));
       }
 
       return stacks;

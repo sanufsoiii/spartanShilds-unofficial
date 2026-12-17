@@ -9,26 +9,17 @@
       ]
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "indrev",
-        "mekanism",
-        "modern_industrialization",
-        "mythicmetals",
-        "techreborn",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/bronze"
+      }
     }
   ],
   "group": "spartanshields:bronze_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/bronze"
-    },
-    "O": {
-      "item": "spartanshields:wooden_tower_shield"
-    }
+    "#": "#forge:ingots/bronze",
+    "O": "spartanshields:wooden_tower_shield"
   },
   "pattern": [
     "###",

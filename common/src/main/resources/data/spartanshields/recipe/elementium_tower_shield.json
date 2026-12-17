@@ -7,18 +7,10 @@
     }
   ],
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/elementium"
-    },
-    "/": {
-      "item": "botania:dreamwood_twig"
-    },
-    "m": {
-      "item": "botania:rune_mana"
-    },
-    "s": {
-      "item": "botania:rune_summer"
-    }
+    "#": "#forge:ingots/elementium",
+    "/": "botania:dreamwood_twig",
+    "m": "botania:rune_mana",
+    "s": "botania:rune_summer"
   },
   "pattern": [
     "#s#",

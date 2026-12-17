@@ -3,12 +3,8 @@
   "conditions": [],
   "group": "spartanshields:copper_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/copper"
-    },
-    "O": {
-      "item": "spartanshields:wooden_basic_shield"
-    }
+    "#": "#forge:ingots/copper",
+    "O": "spartanshields:wooden_basic_shield"
   },
   "pattern": [
     " # ",

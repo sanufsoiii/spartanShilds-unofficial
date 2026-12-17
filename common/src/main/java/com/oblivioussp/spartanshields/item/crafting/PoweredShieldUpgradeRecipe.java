@@ -41,6 +41,8 @@ public class PoweredShieldUpgradeRecipe implements CraftingRecipe {
          ItemStack stack = inv.getItem(i);
          if (stack.getItem() instanceof IItemPoweredFE powered) {
             feToTransfer += powered.getFEStored(stack);
+         } else {
+            feToTransfer += com.oblivioussp.spartanshields.util.EnergyBridge.getExternalEnergy(stack);
          }
       }
 

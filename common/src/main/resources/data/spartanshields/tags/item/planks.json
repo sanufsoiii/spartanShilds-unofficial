@@ -7,8 +7,6 @@
     "minecraft:jungle_planks",
     "minecraft:acacia_planks",
     "minecraft:dark_oak_planks",
-    "minecraft:oak_slab",
-    "minecraft:bamboo_planks",
-    "minecraft:bamboo_mosaic"
+    "minecraft:bamboo_planks"
   ]
 }

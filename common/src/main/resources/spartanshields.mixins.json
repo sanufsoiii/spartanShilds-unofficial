@@ -4,7 +4,8 @@
   "package": "com.oblivioussp.spartanshields.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "MixinItemStack"
+    "MixinItemStack",
+    "MixinRecipeManager"
   ],
   "client": [
     "ItemStackRenderStateAccessor",
