@@ -3,12 +3,8 @@
   "conditions": [],
   "group": "spartanshields:gold_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/gold"
-    },
-    "O": {
-      "item": "spartanshields:wooden_basic_shield"
-    }
+    "#": "#forge:ingots/gold",
+    "O": "spartanshields:wooden_basic_shield"
   },
   "pattern": [
     " # ",

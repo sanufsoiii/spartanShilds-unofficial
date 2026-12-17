@@ -9,21 +9,17 @@
       ]
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/lumium"
+      }
     }
   ],
   "group": "spartanshields:lumium_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/lumium"
-    },
-    "O": {
-      "item": "spartanshields:wooden_basic_shield"
-    }
+    "#": "#forge:ingots/lumium",
+    "O": "spartanshields:wooden_basic_shield"
   },
   "pattern": [
     " # ",
