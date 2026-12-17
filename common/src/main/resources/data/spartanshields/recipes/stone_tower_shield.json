@@ -4,7 +4,7 @@
   "group": "spartanshields:stone_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:cobblestone"
+      "tag": "forge:cobblestone"
     },
     "O": {
       "item": "spartanshields:wooden_tower_shield"
@@ -16,6 +16,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:stone_tower_shield"
+    "id": "spartanshields:stone_tower_shield",
+    "count": 1
   }
 }

@@ -9,17 +9,17 @@
       ]
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/lumium"
+      }
     }
   ],
   "group": "spartanshields:lumium_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/lumium"
+      "tag": "forge:ingots/lumium"
     },
     "O": {
       "item": "spartanshields:wooden_tower_shield"
@@ -31,6 +31,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:lumium_tower_shield"
+    "id": "spartanshields:lumium_tower_shield",
+    "count": 1
   }
 }

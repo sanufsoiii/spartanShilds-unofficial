@@ -4,7 +4,7 @@
   "group": "spartanshields:iron_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/iron"
+      "tag": "forge:ingots/iron"
     },
     "O": {
       "item": "spartanshields:wooden_tower_shield"
@@ -16,6 +16,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:iron_tower_shield"
+    "id": "spartanshields:iron_tower_shield",
+    "count": 1
   }
 }

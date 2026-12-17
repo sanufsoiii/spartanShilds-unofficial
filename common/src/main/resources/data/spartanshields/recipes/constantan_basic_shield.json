@@ -9,19 +9,17 @@
       ]
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "immersiveengineering",
-        "mekanism",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/constantan"
+      }
     }
   ],
   "group": "spartanshields:constantan_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/constantan"
+      "tag": "forge:ingots/constantan"
     },
     "O": {
       "item": "spartanshields:wooden_basic_shield"
@@ -33,6 +31,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:constantan_basic_shield"
+    "id": "spartanshields:constantan_basic_shield",
+    "count": 1
   }
 }

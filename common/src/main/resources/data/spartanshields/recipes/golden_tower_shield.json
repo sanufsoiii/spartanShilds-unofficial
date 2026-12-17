@@ -4,7 +4,7 @@
   "group": "spartanshields:gold_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/gold"
+      "tag": "forge:ingots/gold"
     },
     "O": {
       "item": "spartanshields:wooden_tower_shield"
@@ -16,6 +16,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:golden_tower_shield"
+    "id": "spartanshields:golden_tower_shield",
+    "count": 1
   }
 }

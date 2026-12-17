@@ -14,7 +14,7 @@
   ],
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/steel"
+      "tag": "forge:ingots/steel"
     },
     "O": {
       "item": "spartanshields:basic_mekanists_tower_shield"
@@ -35,6 +35,7 @@
     "#c#"
   ],
   "result": {
-    "item": "spartanshields:advanced_mekanists_tower_shield"
+    "id": "spartanshields:advanced_mekanists_tower_shield",
+    "count": 1
   }
 }

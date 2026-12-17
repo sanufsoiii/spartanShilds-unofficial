@@ -9,22 +9,17 @@
       ]
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "indrev",
-        "mekanism",
-        "modern_industrialization",
-        "mythicmetals",
-        "techreborn",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/bronze"
+      }
     }
   ],
   "group": "spartanshields:bronze_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/bronze"
+      "tag": "forge:ingots/bronze"
     },
     "O": {
       "item": "spartanshields:wooden_basic_shield"
@@ -36,6 +31,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:bronze_basic_shield"
+    "id": "spartanshields:bronze_basic_shield",
+    "count": 1
   }
 }

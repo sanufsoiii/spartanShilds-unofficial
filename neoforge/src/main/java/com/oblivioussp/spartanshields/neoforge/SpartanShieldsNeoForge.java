@@ -40,6 +40,10 @@ public class SpartanShieldsNeoForge {
       ModEnchantments.register();
 
       CommonEventHandler.register();
+      com.oblivioussp.spartanshields.util.EnergyBridge.setExternalEnergyReader(stack -> {
+         var cap = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+         return cap != null ? cap.getEnergyStored() : 0;
+      });
 
       modBus.addListener(this::onSetup);
       modBus.addListener(this::onRegisterStats);

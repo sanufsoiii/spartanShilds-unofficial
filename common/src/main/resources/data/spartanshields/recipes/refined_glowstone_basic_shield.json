@@ -12,18 +12,17 @@
       "modid": "mekanism"
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "mekanism",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/refined_glowstone"
+      }
     }
   ],
   "group": "spartanshields:refined_glowstone_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/refined_glowstone"
+      "tag": "forge:ingots/refined_glowstone"
     },
     "O": {
       "item": "spartanshields:wooden_basic_shield"
@@ -35,6 +34,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:refined_glowstone_basic_shield"
+    "id": "spartanshields:refined_glowstone_basic_shield",
+    "count": 1
   }
 }
