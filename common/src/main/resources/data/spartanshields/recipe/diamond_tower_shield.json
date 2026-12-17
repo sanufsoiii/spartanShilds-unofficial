@@ -4,7 +4,7 @@
   "group": "spartanshields:diamond_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:gems/diamond"
+      "tag": "forge:gems/diamond"
     },
     "O": {
       "item": "spartanshields:wooden_tower_shield"

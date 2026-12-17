@@ -13,11 +13,11 @@
     "base": 10,
     "per_level_above_first": 20
   },
-  "primary_items": "#spartanshields:shields_with_bash",
+  "primary_items": "#spartanshields:enchantable_shields",
   "slots": [
     "mainhand",
     "offhand"
   ],
-  "supported_items": "#spartanshields:shields_with_bash",
-  "weight": 2
+  "supported_items": "#spartanshields:enchantable_shields",
+  "weight": 5
 }
