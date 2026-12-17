@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:refined_obsidian_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/refined_obsidian",
+      "required": false
+    },
+    {
+      "id": "thermal:refined_obsidian_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:refined_obsidian_ingot",
+      "required": false
+    },
+    {
+      "id": "mekanism:refined_obsidian_ingot",
+      "required": false
+    }
+  ]
+}

@@ -14,7 +14,7 @@
   ],
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/steel"
+      "tag": "forge:ingots/steel"
     },
     "O": {
       "item": "spartanshields:wooden_tower_shield"

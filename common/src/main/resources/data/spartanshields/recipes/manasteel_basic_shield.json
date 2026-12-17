@@ -8,7 +8,7 @@
   ],
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/manasteel"
+      "tag": "forge:ingots/manasteel"
     },
     "/": {
       "item": "botania:livingwood_twig"

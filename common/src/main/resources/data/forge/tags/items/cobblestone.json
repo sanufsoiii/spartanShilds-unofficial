@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:cobblestone",
+      "required": false
+    },
+    "minecraft:cobblestone",
+    {
+      "id": "#c:cobblestones",
+      "required": false
+    }
+  ]
+}
