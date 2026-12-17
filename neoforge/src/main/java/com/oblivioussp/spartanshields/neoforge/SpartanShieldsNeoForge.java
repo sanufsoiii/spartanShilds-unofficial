@@ -44,6 +44,10 @@ public class SpartanShieldsNeoForge {
       ModCreativeTabs.register();
 
       CommonEventHandler.register();
+      com.oblivioussp.spartanshields.util.EnergyBridge.setExternalEnergyReader(stack -> {
+         var cap = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+         return cap != null ? cap.getAmountAsInt() : 0;
+      });
 
       modBus.addListener(this::onSetup);
       modBus.addListener(this::onRegisterStats);

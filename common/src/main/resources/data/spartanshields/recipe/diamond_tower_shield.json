@@ -3,12 +3,8 @@
   "conditions": [],
   "group": "spartanshields:diamond_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:gems/diamond"
-    },
-    "O": {
-      "item": "spartanshields:wooden_tower_shield"
-    }
+    "#": "#forge:gems/diamond",
+    "O": "spartanshields:wooden_tower_shield"
   },
   "pattern": [
     "###",

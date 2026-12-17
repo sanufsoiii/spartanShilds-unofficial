@@ -69,7 +69,7 @@ public class ClientEventHandler {
          return;
       }
 
-      float reach = (float) player.entityInteractionRange();
+      float reach = (float) player.blockInteractionRange();
       HitResult result = getEntityMouseOverExtended(reach);
       if (result == null) {
          return;
@@ -126,7 +126,16 @@ public class ClientEventHandler {
          double d0 = reach;
          HitResult rayTrace = viewEntity.pick(d0, 0.0F, false);
          Vec3 eyePos = viewEntity.getEyePosition(0.0F);
-         double d1 = d0 * d0;
+         boolean flag = false;
+         double d1 = d0;
+         if (mc.player != null && mc.player.isCreative() && d0 < 6.0) {
+            d1 = 6.0;
+            d0 = d1;
+         } else if (d0 > reach) {
+            flag = true;
+         }
+
+         d1 *= d1;
          if (rayTrace != null) {
             d1 = rayTrace.getLocation().distanceToSqr(eyePos);
          }
@@ -139,7 +148,9 @@ public class ClientEventHandler {
          if (entityRayTrace != null) {
             Vec3 hitVec = entityRayTrace.getLocation();
             double d2 = eyePos.distanceToSqr(hitVec);
-            if (d2 < d1 || result == null) {
+            if (flag && d2 > reach * reach) {
+               result = BlockHitResult.miss(hitVec, Direction.getApproximateNearest(lookVec), BlockPos.containing(hitVec));
+            } else if (d2 < d1 || result == null) {
                result = entityRayTrace;
             }
          } else {
