@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:enderium_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/enderium",
+      "required": false
+    },
+    {
+      "id": "thermal:enderium_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:enderium_ingot",
+      "required": false
+    }
+  ]
+}

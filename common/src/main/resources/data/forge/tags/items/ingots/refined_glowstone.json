@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:refined_glowstone_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/refined_glowstone",
+      "required": false
+    },
+    {
+      "id": "thermal:refined_glowstone_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:refined_glowstone_ingot",
+      "required": false
+    },
+    {
+      "id": "mekanism:refined_glowstone_ingot",
+      "required": false
+    }
+  ]
+}

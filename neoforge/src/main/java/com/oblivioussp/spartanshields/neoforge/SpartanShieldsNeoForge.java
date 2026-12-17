@@ -61,6 +61,10 @@ public class SpartanShieldsNeoForge {
       ModCreativeTabs.register();
 
       CommonEventHandler.register();
+      com.oblivioussp.spartanshields.util.EnergyBridge.setExternalEnergyReader(stack -> {
+         var cap = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+         return cap != null ? cap.getEnergyStored() : 0;
+      });
 
       //  NeoForge freezes vanilla registries before mod CONSTRUCT, so the
       // custom stat goes through RegisterEvent and network init happens at construct (architectury

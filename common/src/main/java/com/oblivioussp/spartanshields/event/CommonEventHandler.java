@@ -22,6 +22,11 @@ import java.util.Map;
 public class CommonEventHandler {
    public static void register() {
       EntityEvent.LIVING_HURT.register(CommonEventHandler::onLivingHurt);
+      dev.architectury.registry.ReloadListenerRegistry.register(
+            net.minecraft.server.packs.PackType.SERVER_DATA,
+            (net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> com.oblivioussp.spartanshields.config.Config.INSTANCE.reload(),
+            new net.minecraft.resources.ResourceLocation("spartanshields", "config_reload")
+      );
    }
 
    private static EventResult onLivingHurt(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source, float amount) {
@@ -35,6 +40,9 @@ public class CommonEventHandler {
       }
 
       Entity directEntity = source.getDirectEntity();
+      if (directEntity == null) {
+         return EventResult.pass();
+      }
 
       Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments(activeStack);
       for (Map.Entry<Enchantment, Integer> enchantment : enchantments.entrySet()) {

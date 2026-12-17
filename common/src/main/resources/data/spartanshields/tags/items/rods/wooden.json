@@ -9,23 +9,7 @@
       "id": "#c:wood_sticks",
       "required": false
     },
-    {
-      "id": "#c:ingots/wood_sticks",
-      "required": false
-    },
     "minecraft:stick",
-    {
-      "id": "thermal:wooden_rod",
-      "required": false
-    },
-    {
-      "id": "mekanism:wooden_rod",
-      "required": false
-    },
-    {
-      "id": "enderio:wooden_rod",
-      "required": false
-    },
     {
       "id": "#c:wooden_rods",
       "required": false
