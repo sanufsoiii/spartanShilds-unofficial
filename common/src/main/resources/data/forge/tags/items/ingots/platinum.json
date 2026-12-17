@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:platinum_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/platinum",
+      "required": false
+    },
+    {
+      "id": "thermal:platinum_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:platinum_ingot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:platinum_ingot",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:platinum_ingot",
+      "required": false
+    },
+    {
+      "id": "mythicmetals:platinum_ingot",
+      "required": false
+    }
+  ]
+}

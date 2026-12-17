@@ -10,12 +10,19 @@
     {
       "type": "spartanshields:mod_loaded",
       "modid": "mekanism"
+    },
+    {
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:gems/lapis"
+      }
     }
   ],
   "group": "spartanshields:lapis_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:gems/lapis"
+      "tag": "forge:gems/lapis"
     },
     "O": {
       "item": "spartanshields:wooden_basic_shield"

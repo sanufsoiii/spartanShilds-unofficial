@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:copper_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/copper",
+      "required": false
+    },
+    "minecraft:copper_ingot",
+    {
+      "id": "thermal:copper_ingot",
+      "required": false
+    },
+    {
+      "id": "mekanism:copper_ingot",
+      "required": false
+    },
+    {
+      "id": "create:copper_ingot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:copper_ingot",
+      "required": false
+    }
+  ]
+}

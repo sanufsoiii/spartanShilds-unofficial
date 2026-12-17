@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:gold_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/gold",
+      "required": false
+    },
+    "minecraft:gold_ingot",
+    {
+      "id": "thermal:gold_ingot",
+      "required": false
+    },
+    {
+      "id": "mekanism:gold_ingot",
+      "required": false
+    }
+  ]
+}

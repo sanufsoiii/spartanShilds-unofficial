@@ -3,6 +3,7 @@ package com.oblivioussp.spartanshields.mixin;
 import com.google.gson.JsonElement;
 import com.oblivioussp.spartanshields.SpartanShields;
 import com.oblivioussp.spartanshields.crafting.condition.SpartanConditions;
+import com.oblivioussp.spartanshields.crafting.condition.TagEmptyCondition;
 import com.oblivioussp.spartanshields.util.Log;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.resources.ResourceLocation;
@@ -17,16 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.Iterator;
 import java.util.Map;
 
-/**
- * Drops recipes whose {@code conditions} array fails, using this mod's own condition types.
- * <p>
- * Note: Forge processed recipe conditions inside {@code CraftingHelper}, which is
- * reachable from Forge's patched recipe serializers only - Fabric has no equivalent, so vanilla
- * simply ignores an unknown {@code conditions} block (and every recipe would stay craftable). This
- * mixin runs at the single point both loaders share, {@code RecipeManager#apply}, i.e. while the
- * data pack is parsed. On Forge the same conditions are additionally registered as real
- * {@code ICondition}s, so both layers agree.
- */
 @Mixin(RecipeManager.class)
 public abstract class MixinRecipeManager {
    @Inject(method = "apply", at = @At("HEAD"))
@@ -36,34 +27,39 @@ public abstract class MixinRecipeManager {
          return;
       }
 
-      Map<ResourceLocation, JsonElement> filtered = new Object2ObjectOpenHashMap<>(recipes);
-      Iterator<Map.Entry<ResourceLocation, JsonElement>> iterator = filtered.entrySet().iterator();
-      int removed = 0;
+      TagEmptyCondition.beginResourceContext(resourceManager);
+      try {
+         Map<ResourceLocation, JsonElement> filtered = new Object2ObjectOpenHashMap<>(recipes);
+         Iterator<Map.Entry<ResourceLocation, JsonElement>> iterator = filtered.entrySet().iterator();
+         int removed = 0;
 
-      while (iterator.hasNext()) {
-         Map.Entry<ResourceLocation, JsonElement> entry = iterator.next();
-         if (!SpartanShields.ID.equals(entry.getKey().getNamespace())) {
-            continue;
-         }
-         if (!entry.getValue().isJsonObject()) {
-            continue;
+         while (iterator.hasNext()) {
+            Map.Entry<ResourceLocation, JsonElement> entry = iterator.next();
+            if (!SpartanShields.ID.equals(entry.getKey().getNamespace())) {
+               continue;
+            }
+            if (!entry.getValue().isJsonObject()) {
+               continue;
+            }
+
+            if (!SpartanConditions.testRecipe(entry.getValue().getAsJsonObject())) {
+               iterator.remove();
+               removed++;
+            }
          }
 
-         if (!SpartanConditions.testRecipe(entry.getValue().getAsJsonObject())) {
-            iterator.remove();
-            removed++;
+         int spartanTotal = 0;
+         for (ResourceLocation id : recipes.keySet()) {
+            if (SpartanShields.ID.equals(id.getNamespace())) {
+               spartanTotal++;
+            }
          }
+         Log.info("Loaded " + (spartanTotal - removed) + " Spartan Shields recipe(s) (" + removed + " disabled by conditions out of " + spartanTotal + " total)");
+
+         recipes.clear();
+         recipes.putAll(filtered);
+      } finally {
+         TagEmptyCondition.endResourceContext();
       }
-
-      int spartanTotal = 0;
-      for (ResourceLocation id : recipes.keySet()) {
-         if (SpartanShields.ID.equals(id.getNamespace())) {
-            spartanTotal++;
-         }
-      }
-      Log.info("Loaded " + (spartanTotal - removed) + " Spartan Shields recipe(s) (" + removed + " disabled by conditions out of " + spartanTotal + " total)");
-
-      recipes.clear();
-      recipes.putAll(filtered);
    }
 }

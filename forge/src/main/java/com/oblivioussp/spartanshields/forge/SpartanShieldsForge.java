@@ -63,6 +63,18 @@ public class SpartanShieldsForge {
       ForgeConditionAdapters.register();
 
       CommonEventHandler.register();
+      com.oblivioussp.spartanshields.util.EnergyBridge.setExternalEnergyReader(stack ->
+            stack.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY)
+                  .map(net.minecraftforge.energy.IEnergyStorage::getEnergyStored)
+                  .orElse(0));
+      net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(
+            net.minecraft.world.item.ItemStack.class,
+            (net.minecraftforge.event.AttachCapabilitiesEvent<net.minecraft.world.item.ItemStack> ev) -> {
+               if (ev.getObject().getItem() instanceof com.oblivioussp.spartanshields.item.IItemPoweredFE feItem) {
+                  ev.addCapability(new net.minecraft.resources.ResourceLocation(SpartanShields.ID, "energy"),
+                        new com.oblivioussp.spartanshields.forge.util.EnergyCapabilityProviderItem(ev.getObject(), feItem));
+               }
+            });
 
       FMLJavaModLoadingContext.get().getModEventBus().addListener(this::onSetup);
    }
