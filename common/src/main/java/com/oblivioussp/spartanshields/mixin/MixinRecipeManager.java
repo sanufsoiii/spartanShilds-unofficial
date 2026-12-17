@@ -1,69 +1,98 @@
 package com.oblivioussp.spartanshields.mixin;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 import com.oblivioussp.spartanshields.SpartanShields;
 import com.oblivioussp.spartanshields.crafting.condition.SpartanConditions;
+import com.oblivioussp.spartanshields.crafting.condition.TagEmptyCondition;
 import com.oblivioussp.spartanshields.util.Log;
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.crafting.RecipeManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-import java.util.Iterator;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
-/**
- * Drops recipes whose {@code conditions} array fails, using this mod's own condition types.
- * <p>
- * Note: Forge processed recipe conditions inside {@code CraftingHelper}, which is
- * reachable from Forge's patched recipe serializers only - Fabric has no equivalent, so vanilla
- * simply ignores an unknown {@code conditions} block (and every recipe would stay craftable). This
- * mixin runs at the single point both loaders share, {@code RecipeManager#apply}, i.e. while the
- * data pack is parsed. On Forge the same conditions are additionally registered as real
- * {@code ICondition}s, so both layers agree.
- */
 @Mixin(RecipeManager.class)
 public abstract class MixinRecipeManager {
-   @Inject(method = "apply", at = @At("HEAD"))
-   private void spartanshields$filterByConditions(Map<ResourceLocation, JsonElement> recipes, ResourceManager resourceManager,
-                                                  ProfilerFiller profiler, CallbackInfo callback) {
-      if (recipes.isEmpty()) {
-         return;
-      }
-
-      Map<ResourceLocation, JsonElement> filtered = new Object2ObjectOpenHashMap<>(recipes);
-      Iterator<Map.Entry<ResourceLocation, JsonElement>> iterator = filtered.entrySet().iterator();
-      int removed = 0;
-
-      while (iterator.hasNext()) {
-         Map.Entry<ResourceLocation, JsonElement> entry = iterator.next();
-         if (!SpartanShields.ID.equals(entry.getKey().getNamespace())) {
-            continue;
-         }
-         if (!entry.getValue().isJsonObject()) {
-            continue;
+   @ModifyVariable(method = "prepare", at = @At("HEAD"), argsOnly = true)
+   private ResourceManager spartanshields$filterRecipesInResourceManager(ResourceManager resourceManager) {
+      return new ResourceManager() {
+         @Override
+         public Set<String> getNamespaces() {
+            return resourceManager.getNamespaces();
          }
 
-         if (!SpartanConditions.testRecipe(entry.getValue().getAsJsonObject())) {
-            iterator.remove();
-            removed++;
+         @Override
+         public Optional<Resource> getResource(ResourceLocation location) {
+            return resourceManager.getResource(location);
          }
-      }
 
-      int spartanTotal = 0;
-      for (ResourceLocation id : recipes.keySet()) {
-         if (SpartanShields.ID.equals(id.getNamespace())) {
-            spartanTotal++;
+         @Override
+         public List<Resource> getResourceStack(ResourceLocation location) {
+            return resourceManager.getResourceStack(location);
          }
-      }
-      Log.info("Loaded " + (spartanTotal - removed) + " Spartan Shields recipe(s) (" + removed + " disabled by conditions out of " + spartanTotal + " total)");
 
-      recipes.clear();
-      recipes.putAll(filtered);
+         @Override
+         public Map<ResourceLocation, Resource> listResources(String path, Predicate<ResourceLocation> filter) {
+            Map<ResourceLocation, Resource> raw = resourceManager.listResources(path, filter);
+            if (!"recipe".equals(path) && !"recipes".equals(path)) {
+               return raw;
+            }
+            Map<ResourceLocation, Resource> filtered = new TreeMap<>();
+            int spartanTotal = 0;
+            int removed = 0;
+            TagEmptyCondition.beginResourceContext(resourceManager);
+            try {
+               for (Map.Entry<ResourceLocation, Resource> entry : raw.entrySet()) {
+                  ResourceLocation id = entry.getKey();
+                  if (!SpartanShields.ID.equals(id.getNamespace())) {
+                     filtered.put(id, entry.getValue());
+                     continue;
+                  }
+                  spartanTotal++;
+                  boolean keep = true;
+                  try (InputStreamReader reader = new InputStreamReader(entry.getValue().open(), StandardCharsets.UTF_8)) {
+                     JsonElement parsed = JsonParser.parseReader(reader);
+                     if (parsed != null && parsed.isJsonObject()) {
+                        keep = SpartanConditions.testRecipe(parsed.getAsJsonObject());
+                     }
+                  } catch (Exception ignored) {
+                  }
+                  if (keep) {
+                     filtered.put(id, entry.getValue());
+                  } else {
+                     removed++;
+                  }
+               }
+            } finally {
+               TagEmptyCondition.endResourceContext();
+            }
+            Log.info("Loaded " + (spartanTotal - removed) + " Spartan Shields recipe(s) (" + removed + " disabled by conditions out of " + spartanTotal + " total)");
+            return filtered;
+         }
+
+         @Override
+         public Map<ResourceLocation, List<Resource>> listResourceStacks(String path, Predicate<ResourceLocation> filter) {
+            return resourceManager.listResourceStacks(path, filter);
+         }
+
+         @Override
+         public Stream<PackResources> listPacks() {
+            return resourceManager.listPacks();
+         }
+      };
    }
 }
