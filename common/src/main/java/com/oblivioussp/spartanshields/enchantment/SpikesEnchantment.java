@@ -17,7 +17,18 @@ public class SpikesEnchantment extends EnchantmentSS {
    public static void handleUserAttacked(LivingEntity user, Entity attacker, float damage, int level) {
       RandomSource random = user.getRandom();
       ItemStack activeStack = user.getUseItem();
-      if (!activeStack.isEmpty() && ModEnchantments.getEnchantmentLevel(activeStack, ModEnchantments.SPIKES) > 0) {
+      java.util.List<ItemStack> equippedSpikes = new java.util.ArrayList<>();
+      for (EquipmentSlot eqSlot : EquipmentSlot.values()) {
+         ItemStack equipped = user.getItemBySlot(eqSlot);
+         if (!equipped.isEmpty() && ModEnchantments.getEnchantmentLevel(equipped, ModEnchantments.SPIKES) > 0) {
+            equippedSpikes.add(equipped);
+         }
+      }
+      if (equippedSpikes.isEmpty()) {
+         return;
+      }
+      ItemStack chosen = equippedSpikes.get(random.nextInt(equippedSpikes.size()));
+      if (!activeStack.isEmpty() && chosen == activeStack) {
          EquipmentSlot slot = user.getUsedItemHand() == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
          if (shouldHit(level, random)) {
             float spikesDamage = getDamage(level, random);

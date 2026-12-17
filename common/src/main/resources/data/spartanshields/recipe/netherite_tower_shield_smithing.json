@@ -1,16 +1,10 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "minecraft:netherite_ingot"
-  },
-  "base": {
-    "item": "spartanshields:diamond_tower_shield"
-  },
+  "addition": "#forge:ingots/netherite",
+  "base": "spartanshields:diamond_tower_shield",
   "result": {
     "count": 1,
     "id": "spartanshields:netherite_tower_shield"
   },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
-  }
+  "template": "minecraft:netherite_upgrade_smithing_template"
 }

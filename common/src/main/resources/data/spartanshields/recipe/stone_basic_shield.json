@@ -3,12 +3,8 @@
   "conditions": [],
   "group": "spartanshields:stone_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:cobblestone"
-    },
-    "O": {
-      "item": "spartanshields:wooden_basic_shield"
-    }
+    "#": "#forge:cobblestone",
+    "O": "spartanshields:wooden_basic_shield"
   },
   "pattern": [
     " # ",
