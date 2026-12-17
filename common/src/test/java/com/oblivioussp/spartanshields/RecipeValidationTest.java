@@ -68,6 +68,10 @@ public class RecipeValidationTest {
             String relativePath = tag.substring("spartanshields:".length()) + ".json";
             File tagFile = new File(TAGS_DIR, relativePath);
             assertTrue(tagFile.exists(), "Referenced tag file must exist: " + tagFile.getPath() + " for tag " + tag);
+         } else if (tag.startsWith("forge:")) {
+            String relativePath = tag.substring("forge:".length()) + ".json";
+            File tagFile = new File("src/main/resources/data/forge/tags/items", relativePath);
+            assertTrue(tagFile.exists(), "Referenced forge tag file must exist: " + tagFile.getPath() + " for tag " + tag);
          }
       }
    }

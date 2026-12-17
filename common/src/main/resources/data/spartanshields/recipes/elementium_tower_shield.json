@@ -8,7 +8,7 @@
   ],
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/elementium"
+      "tag": "forge:ingots/elementium"
     },
     "/": {
       "item": "botania:dreamwood_twig"
@@ -26,6 +26,7 @@
     "#m#"
   ],
   "result": {
-    "item": "spartanshields:elementium_tower_shield"
+    "id": "spartanshields:elementium_tower_shield",
+    "count": 1
   }
 }

@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:lead_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/lead",
+      "required": false
+    },
+    {
+      "id": "thermal:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "mekanism:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "techreborn:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "indrev:lead_ingot",
+      "required": false
+    }
+  ]
+}

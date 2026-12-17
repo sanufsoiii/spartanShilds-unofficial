@@ -9,17 +9,17 @@
       ]
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/enderium"
+      }
     }
   ],
   "group": "spartanshields:enderium_shields",
   "key": {
     "#": {
-      "tag": "spartanshields:ingots/enderium"
+      "tag": "forge:ingots/enderium"
     },
     "O": {
       "item": "spartanshields:wooden_tower_shield"
@@ -31,6 +31,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:enderium_tower_shield"
+    "id": "spartanshields:enderium_tower_shield",
+    "count": 1
   }
 }

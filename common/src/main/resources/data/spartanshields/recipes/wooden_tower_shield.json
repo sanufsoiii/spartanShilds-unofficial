@@ -7,7 +7,7 @@
       "tag": "minecraft:planks"
     },
     "/": {
-      "tag": "spartanshields:rods/wooden"
+      "tag": "forge:rods/wooden"
     }
   },
   "pattern": [
@@ -16,6 +16,7 @@
     " # "
   ],
   "result": {
-    "item": "spartanshields:wooden_tower_shield"
+    "id": "spartanshields:wooden_tower_shield",
+    "count": 1
   }
 }
