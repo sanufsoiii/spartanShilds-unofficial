@@ -12,23 +12,17 @@
       "modid": "mekanism"
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "mekanism",
-        "mythicmetals",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/osmium"
+      }
     }
   ],
   "group": "spartanshields:osmium_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/osmium"
-    },
-    "O": {
-      "item": "spartanshields:wooden_basic_shield"
-    }
+    "#": "#forge:ingots/osmium",
+    "O": "spartanshields:wooden_basic_shield"
   },
   "pattern": [
     " # ",

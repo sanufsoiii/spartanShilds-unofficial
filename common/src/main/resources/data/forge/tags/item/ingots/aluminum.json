@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:aluminum_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/aluminum",
+      "required": false
+    },
+    {
+      "id": "thermal:aluminum_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:aluminum_ingot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:aluminum_ingot",
+      "required": false
+    },
+    {
+      "id": "techreborn:aluminum_ingot",
+      "required": false
+    },
+    {
+      "id": "modern_industrialization:aluminum_ingot",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/aluminium",
+      "required": false
+    },
+    {
+      "id": "#c:aluminium_ingots",
+      "required": false
+    }
+  ]
+}
