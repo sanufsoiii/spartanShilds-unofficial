@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:elementium_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/elementium",
+      "required": false
+    },
+    {
+      "id": "botania:elementium_ingot",
+      "required": false
+    }
+  ]
+}
