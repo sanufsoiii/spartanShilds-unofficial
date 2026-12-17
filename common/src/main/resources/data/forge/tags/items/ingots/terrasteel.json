@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:terrasteel_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/terrasteel",
+      "required": false
+    },
+    {
+      "id": "botania:terrasteel_ingot",
+      "required": false
+    }
+  ]
+}

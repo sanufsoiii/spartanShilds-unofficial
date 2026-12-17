@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:signalum_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/signalum",
+      "required": false
+    },
+    {
+      "id": "thermal:signalum_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:signalum_ingot",
+      "required": false
+    }
+  ]
+}
