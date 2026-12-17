@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:wood_sticks",
+      "required": false
+    },
+    "minecraft:stick",
+    {
+      "id": "#c:wooden_rods",
+      "required": false
+    },
+    {
+      "id": "#c:rods/wooden",
+      "required": false
+    }
+  ]
+}
