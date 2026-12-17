@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:constantan_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/constantan",
+      "required": false
+    },
+    {
+      "id": "thermal:constantan_ingot",
+      "required": false
+    },
+    {
+      "id": "mekanism:constantan_ingot",
+      "required": false
+    },
+    {
+      "id": "enderio:constantan_ingot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:constantan_ingot",
+      "required": false
+    }
+  ]
+}

@@ -25,7 +25,7 @@ public class ExternalModShieldItem extends BasicShieldItem {
    @Override
    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flagIn) {
       if (!Config.INSTANCE.forceDisableUncraftableTooltips.get()) {
-         tooltip.add(Component.translatable("tooltip.spartanshields.uncraftable_missing_mods", this.modName)
+         tooltip.add(Component.translatable("tooltip.spartanshields.uncraftable_missing_mods", Component.translatable("mod.spartanshields." + this.modName))
                .withStyle(ChatFormatting.RED));
       }
 

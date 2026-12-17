@@ -33,5 +33,20 @@ public class SpartanShieldsFabric implements ModInitializer {
       Config.INSTANCE.applyDurabilities();
 
       CommonEventHandler.register();
+      com.oblivioussp.spartanshields.util.EnergyBridge.setExternalEnergyReader(stack -> {
+         try {
+            Class<?> esClass = Class.forName("team.reborn.energy.api.EnergyStorage");
+            Object itemLookup = esClass.getField("ITEM").get(null);
+            Class<?> ctxClass = Class.forName("net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext");
+            Object ctx = ctxClass.getMethod("withConstant", net.minecraft.world.item.ItemStack.class).invoke(null, stack);
+            Object storage = itemLookup.getClass().getMethod("find", net.minecraft.world.item.ItemStack.class, Object.class).invoke(itemLookup, stack, ctx);
+            if (storage != null) {
+               long amt = (Long) storage.getClass().getMethod("getAmount").invoke(storage);
+               return (int) Math.min(Integer.MAX_VALUE, Math.max(0L, amt));
+            }
+         } catch (Throwable ignored) {
+         }
+         return 0;
+      });
    }
 }

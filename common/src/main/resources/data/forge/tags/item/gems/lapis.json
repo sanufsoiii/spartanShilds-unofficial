@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:lapis",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/lapis",
+      "required": false
+    },
+    "minecraft:lapis_lazuli",
+    {
+      "id": "#c:gems/lapis",
+      "required": false
+    }
+  ]
+}
