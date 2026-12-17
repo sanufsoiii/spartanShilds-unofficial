@@ -3,12 +3,8 @@
   "conditions": [],
   "group": "spartanshields:wood_shields",
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "/": {
-      "tag": "spartanshields:rods/wooden"
-    }
+    "#": "#minecraft:planks",
+    "/": "#forge:rods/wooden"
   },
   "pattern": [
     "###",
