@@ -12,22 +12,17 @@
       "modid": "mekanism"
     },
     {
-      "type": "spartanshields:any_mod_loaded",
-      "modids": [
-        "enderio",
-        "mekanism",
-        "thermal"
-      ]
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:ingots/refined_obsidian"
+      }
     }
   ],
   "group": "spartanshields:refined_obsidian_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/refined_obsidian"
-    },
-    "O": {
-      "item": "spartanshields:wooden_basic_shield"
-    }
+    "#": "#forge:ingots/refined_obsidian",
+    "O": "spartanshields:wooden_basic_shield"
   },
   "pattern": [
     " # ",

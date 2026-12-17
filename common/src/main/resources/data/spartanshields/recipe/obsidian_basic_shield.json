@@ -6,16 +6,19 @@
       "disabled": [
         "obsidian"
       ]
+    },
+    {
+      "type": "spartanshields:not",
+      "value": {
+        "type": "spartanshields:tag_empty",
+        "tag": "forge:obsidian"
+      }
     }
   ],
   "group": "spartanshields:obsidian_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:obsidian"
-    },
-    "O": {
-      "item": "spartanshields:wooden_basic_shield"
-    }
+    "#": "#forge:obsidian",
+    "O": "spartanshields:wooden_basic_shield"
   },
   "pattern": [
     " # ",

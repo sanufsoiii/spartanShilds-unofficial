@@ -7,18 +7,10 @@
     }
   ],
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/manasteel"
-    },
-    "/": {
-      "item": "botania:livingwood_twig"
-    },
-    "e": {
-      "item": "botania:rune_earth"
-    },
-    "m": {
-      "item": "botania:rune_mana"
-    }
+    "#": "#forge:ingots/manasteel",
+    "/": "botania:livingwood_twig",
+    "e": "botania:rune_earth",
+    "m": "botania:rune_mana"
   },
   "pattern": [
     "#e#",

@@ -3,12 +3,8 @@
   "conditions": [],
   "group": "spartanshields:iron_shields",
   "key": {
-    "#": {
-      "tag": "spartanshields:ingots/iron"
-    },
-    "O": {
-      "item": "spartanshields:wooden_tower_shield"
-    }
+    "#": "#forge:ingots/iron",
+    "O": "spartanshields:wooden_tower_shield"
   },
   "pattern": [
     "###",
